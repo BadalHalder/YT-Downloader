@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>YouTube Video Downloader</h1>
+        <p class="hint">Paste a YouTube link, load formats, then download one.</p>
+
+        <label for="url">YouTube URL</label>
+        <div class="row">
+          <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          <button id="fetchBtn">Get Formats</button>
+        </div>
+
+        <label for="downloadPath">Download folder (optional)</label>
+        <div class="row">
+          <input
+            id="downloadPath"
+            type="text"
+            placeholder="e.g. C:\\Users\\YourName\\Downloads\\YouTube"
+          />
+          {% if not is_render %}
+          <button id="browseBtn" type="button">Browse...</button>
+          {% endif %}
+        </div>
+        {% if is_render %}
+        <p class="hint">Browse is disabled on Render (no desktop folder picker).</p>
+        {% endif %}
+
+        <p id="status" class="status"></p>
+        <section id="progressBox" class="progress-box hidden" aria-live="polite">
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <p id="progressText" class="progress-text">0%</p>
+        </section>
+
+        <section id="videoBox" class="video-box hidden">
+          <img id="thumbnail" alt="thumbnail" />
+          <div>
+            <h2 id="title"></h2>
+            <label for="formatSelect">Select format</label>
+            <select id="formatSelect"></select>
+            <button id="downloadBtn">Download</button>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Download only content you have permission to download. Follow YouTube Terms and local laws.
+        </p>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
